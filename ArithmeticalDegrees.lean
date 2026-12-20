@@ -1,3 +1,3 @@
 module
 
-public import ArithmeticalDegrees.Meet
+public import ArithmeticalDegrees.Representation
