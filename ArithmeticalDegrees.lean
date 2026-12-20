@@ -1,3 +1,4 @@
 module
 
 public import ArithmeticalDegrees.Representation
+public import ArithmeticalDegrees.Decoding
