@@ -1,3 +1,3 @@
 module
 
-public import ArithmeticalDegrees.Rigidity
+public import ArithmeticalDegrees.CompleteJump
