@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Rigidity of the arithmetical degrees"
+  description: >-
+    The order of the arithmetical degrees has exactly one automorphism,
+    the identity. A set X is arithmetical in Y if a single finite iterate
+    of the Turing jump of Y computes X. Identifying mutually reducible
+    sets gives the partial order in question. We prove that this order
+    exists and that every presentation of it has a trivial automorphism
+    group. The proof constructs Borel representatives for arbitrary order
+    automorphisms and tests binary prefixes by simultaneous 2-adic
+    equations. This keeps the jump bound independent of the prefix length.
+    No continuity, definability or fixed-cone hypothesis is imposed on
+    the automorphism.
+  authors: ["Bjørn Kjos-Hanssen"]
+  responsible_maintainers: ["Bjørn Kjos-Hanssen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03D30", "03D55", "03E15", "03B35"]
+
+sources:
+  - title: "Rigidity of the arithmetical degrees"
+    type: "paper"
+    relationship: "formalizes"
+    location: "Unpublished research note, 19 December 2026, Theorem 1 and Sections 1–5"
+    id: "sha256:c363154d6865b28c84e4e18533048ab67be5b2918c3c3427c7422c3e896cbcce"
+    note: >-
+      ChatGPT prepared this working note for Bjørn Kjos-Hanssen before
+      the Lean development. The digest identifies the nine-page draft
+      used for the formalization. The draft has no public identifier
+      known to us. The README describes the proof and the changes made
+      in Lean. The draft supplies the mathematical argument, including
+      the coloring construction and the simultaneous prefix test.
+  - title: "Degree Structures"
+    authors: ["Theodore A. Slaman"]
+    type: "paper"
+    relationship: "background"
+    id: "https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1990.1/ICM1990.1.ocr.pdf#page=401"
+    location: "Proceedings of the ICM, Kyoto 1990, vol. I, pp. 303–316, especially p. 313"
+    note: >-
+      Theorem (2) on that page announces that every automorphism of
+      the arithmetic degrees fixes the cone above the omega jump of
+      zero. The paragraph after the corollary reports hyperarithmetic
+      representability. The Lean proof derives its own Borel representation
+      and uses neither announcement as a premise.
+  - title: "Rigidity of the Turing degrees"
+    authors: ["OpenAI"]
+    type: "paper"
+    relationship: "adapts"
+    id: "https://github.com/openai/math/tree/main/preprints/Rigidity-of-the-Turing-degrees-September-24-2026"
+    location: "Preprint of 24 September 2026"
+    note: >-
+      The proof adapts the strategy of recovering an input from values
+      of an automorphism on translated arguments. Passing to arithmetic
+      reducibility requires controlling the number of jumps in the recovery.
+  - title: "Rigidity of the Turing degrees (after OpenAI)"
+    authors: ["Andrew Marks"]
+    type: "paper"
+    relationship: "adapts"
+    id: "https://math.berkeley.edu/~marks/notes/aut.pdf"
+    note: >-
+      This exposition uses addition on the 2-adic integers. Here a family
+      of translation tests and compactness detect simultaneous solutions
+      to the digit equations.
+  - title: "Baire measurable functions and automorphisms of the truth-table degrees"
+    authors: ["Bjørn Kjos-Hanssen"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/2610.16059v1"
+    note: "The first arXiv version treats the truth-table analogue under a regularity hypothesis."
+  - title: "Rigidity of the truth-table and weak truth-table degrees"
+    authors: ["Bjørn Kjos-Hanssen"]
+    type: "paper"
+    relationship: "adapts"
+    location: "December 2026 working revision, Sections 4–5, cited as reference 2 in the arithmetical-degrees draft"
+    note: >-
+      The argument for Borel representation adapts the coding of
+      sequences and comparison of translated rows. The working revision
+      is distinct from arXiv:2610.16059v1. The related public Lean
+      development is identified below.
+
+related_formalizations:
+  - id: "https://github.com/bjoernkjoshanssen/tt-auto/tree/968b04527849fc6e2e3b055f53733b6c06ae7fdb"
+    relationship: "builds-on"
+    note: >-
+      The pinned dependency supplies 2-adic arithmetic, category
+      quantifiers, row constructions and the port of DegreeRigidity.
+      We adapt its generic meet and comparison arguments and use sparse
+      columns to handle discontinuous arithmetic reductions.
+  - id: "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/Computability/DegreeRigidity"
+    relationship: "builds-on"
+    note: >-
+      Imported through tt-auto for oracle computation, the jump,
+      arithmetic predicates and forcing machinery. The new degree order,
+      representation and rigidity argument are developed in this repository.
+
+status:
+  scope: >-
+    The result concerns the full partial order of arithmetical degrees
+    of subsets of the natural numbers. The presentation map must be
+    onto and reflect and preserve the finite-jump comparison on all
+    representatives. The operator used for the jump may choose any
+    relatively c.e. Turing-complete set at each oracle. Existence is
+    witnessed by the universal oracle halting set and the quotient by
+    mutual reducibility. The comparison includes zero iterations. The
+    automorphism is an arbitrary order isomorphism of the partial order
+    with itself. The identity conclusion and the cardinality-one
+    conclusion are both checked. Proof counts exclude the two deliberate
+    statement placeholders in ArithmeticalChallenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ArithDegrees.Palomar.rigidity"
+      file: "ArithmeticalSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Bjørn Kjos-Hanssen posed the rigidity question, specified the
+        finite-jump order, suggested the related degree developments,
+        directed the project and maintains the repository.
+    - method: "agent"
+      models: ["OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "ChatGPT with Lean and GitHub tools"
+      tool_setup: >-
+        ChatGPT developed the mathematical proof and wrote the informal
+        draft. Codex wrote the Lean formalization and the submission
+        files, ran Lean checks and inspected transitive axiom dependencies.
+      prompting_notes: >-
+        The maintainer requested an argument for rigidity, then a
+        formalization using prior computability theory libraries, and
+        then preparation of this registry package.
+  notes: >-
+    The automated work included the mathematical argument as well as
+    implementation. The earlier truth-table and Turing-degree developments
+    have separate credits in their repositories and in NOTICE.
+
+fidelity:
+  divergences: >-
+    The final order-theoretic conclusion is unchanged. The Lean proof
+    separates the concrete quotient from its presentation, proves the
+    specification is inhabited and allows any relatively complete jump.
+    The coloring uses repeated pairs of cylinders and colors and a total
+    reader with zero padding. The local range condition and arithmetic
+    bound on a residual set suffice. The digit equations absorb the
+    scale into the translation maps. Sparse column gaps protect all
+    earlier finite choices simultaneously. These changes concern the
+    proof and the interfaces of intermediate lemmas. The comparison
+    makes no claim that each intermediate statement in the draft was
+    formalized verbatim. Biinterpretability and historical priority
+    are outside the claim.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The maintainer merged the proof in pull request 1. The Lean build,
+    transitive axiom audit and kernel checks of the development are
+    documented there. The independent Challenge states the definitions
+    using Mathlib alone. Verification of the two selected declarations
+    is tracked separately at the precise submission commit. No independent
+    human peer review or determination of priority is claimed.
+
+alignment:
+  namespace: "ArithDegrees.Palomar"
+  statements:
+    - source: "Existence of the quotient order in the definition preceding Theorem 1"
+      lean: "ArithDegrees.Palomar.exists_presentation"
+      module: "ArithmeticalSolution"
+      status: "proved"
+      note: >-
+        Standard.canonical supplies the presentation by the actual
+        quotient and verifies the jump specification.
+    - source: "Rigidity of the arithmetical degrees, Theorem 1"
+      lean: "ArithDegrees.Palomar.rigidity"
+      module: "ArithmeticalSolution"
+      status: "proved"
+      note: >-
+        Standard.rigidity transports the quotient theorem to every
+        presentation. Cardinal.mk_eq_one gives the equivalent group
+        cardinality from uniqueness and the identity automorphism.
+
+acknowledgements: >-
+  The proof uses Lean, Mathlib, the truth-table development and OpenAI's
+  DegreeRigidity. The root Apache-2.0 licence applies to this repository.
+  Sources and dependencies retain their own licences.

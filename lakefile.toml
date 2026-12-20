@@ -1,5 +1,5 @@
 name = "ArithmeticalDegrees"
-defaultTargets = ["ArithmeticalDegrees"]
+defaultTargets = ["ArithmeticalDegrees", "ArithmeticalChallenge", "ArithmeticalSolution"]
 
 [[require]]
 name = "RequestProject"
@@ -8,3 +8,11 @@ rev = "968b04527849fc6e2e3b055f53733b6c06ae7fdb"
 
 [[lean_lib]]
 name = "ArithmeticalDegrees"
+
+[[lean_lib]]
+name = "ArithmeticalChallenge"
+roots = ["ArithmeticalChallenge"]
+
+[[lean_lib]]
+name = "ArithmeticalSolution"
+roots = ["ArithmeticalSolution"]

@@ -1,4 +1,6 @@
-import ArithmeticalDegrees
+module
+
+import ArithmeticalSolution
 import Lean.Util.CollectAxioms
 
 /-!
@@ -27,12 +29,17 @@ example {D : Type*} [PartialOrder D] (d : (ℕ → Bool) → D)
     (h : ArithDegrees.Standard.Presents d) (π : D ≃o D) : π = OrderIso.refl D :=
   ArithDegrees.Standard.rigidity D d h π
 
+example : Cardinal.mk (ArithDegrees.Degree ≃o ArithDegrees.Degree) = 1 :=
+  (ArithDegrees.Palomar.rigidity ArithDegrees.degree ArithDegrees.Standard.canonical).2
+
 #check ArithDegrees.rigidity
 #check ArithDegrees.rigidity_of_presentation
 #print axioms ArithDegrees.rigidity
 #print axioms ArithDegrees.rigidity_of_presentation
 #print axioms ArithDegrees.Standard.canonical
 #print axioms ArithDegrees.Standard.rigidity
+#print axioms ArithDegrees.Palomar.exists_presentation
+#print axioms ArithDegrees.Palomar.rigidity
 
 open Lean in
 run_cmd do
@@ -40,10 +47,11 @@ run_cmd do
   let goals := [``ArithDegrees.le_iff_turingReducible, ``ArithDegrees.inducedByBorel,
     ``ArithDegrees.coloring, ``ArithDegrees.Decoding.decode, ``ArithDegrees.rigidity,
     ``ArithDegrees.rigidity_of_presentation, ``ArithDegrees.Standard.canonical,
-    ``ArithDegrees.Standard.rigidity]
+    ``ArithDegrees.Standard.rigidity, ``ArithDegrees.Palomar.exists_presentation,
+    ``ArithDegrees.Palomar.rigidity]
   for name in goals do
     let deps ← collectAxioms name
     for dep in deps do
       unless allowed.contains dep do
         throwError "{name} depends on unexpected axiom {dep}"
-  logInfo "All eight declarations passed the transitive axiom check."
+  logInfo "All ten declarations passed the transitive axiom check."
