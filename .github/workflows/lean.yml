@@ -1,0 +1,46 @@
+name: Lean proof verification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.35.0-rc2"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --retry-all-errors --proto '=https' --proto-redir '=https' \
+            'https://github.com/leanprover/lean4/releases/download/v4.35.0-rc2/lean-4.35.0-rc2-linux.tar.zst' \
+            -o "$archive"
+          echo "b67d0e0ba959fc74e186f1b44aebca32d6ecb6a28f8e9a029fc4e9f73398a049  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$archive" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Build from the pinned dependencies
+        run: |
+          lake exe cache get
+          lake build
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Check the theorem statements and transitive axioms
+        run: lake env lean Audit.lean
+      - name: Replay the project modules one at a time
+        run: lake env bash scripts/replay.sh
