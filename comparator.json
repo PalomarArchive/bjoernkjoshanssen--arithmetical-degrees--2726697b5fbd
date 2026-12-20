@@ -1,0 +1,9 @@
+{
+  "challenge_module": "ArithmeticalChallenge",
+  "solution_module": "ArithmeticalSolution",
+  "theorem_names": [
+    "ArithDegrees.Palomar.exists_presentation",
+    "ArithDegrees.Palomar.rigidity"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

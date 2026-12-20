@@ -6,3 +6,4 @@ for file in ArithmeticalDegrees/*.lean; do
   module="${file%.lean}"
   leanchecker --verbose "${module//\//.}"
 done
+leanchecker --verbose ArithmeticalSolution

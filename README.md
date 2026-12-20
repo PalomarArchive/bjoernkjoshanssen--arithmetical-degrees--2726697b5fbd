@@ -17,12 +17,58 @@ example (π : ArithDegrees.Degree ≃o ArithDegrees.Degree) :
 for any partial order presented by a surjection with the finite-jump comparison rule.
 There is no definability, measurability, continuity, or fixed-cone hypothesis on the automorphism.
 
-## Checking the statement
+## Palomar statement
 
-Start with [Statement.lean](ArithmeticalDegrees/Statement.lean). It imports only Mathlib.
-It uses `TuringReducible` on characteristic functions and defines relative enumerability
-by projecting a decidable predicate relative to the oracle. It allows **any** jump
-operator $J$ for which $J(Y)$ is c.e. in $Y$ and computes every set c.e. in $Y$.
+$$
+\lvert\operatorname{Aut}(\mathcal D_a)\rvert=1.
+$$
+
+The [Challenge](ArithmeticalChallenge.lean) imports only Mathlib. It represents sets
+of natural numbers by binary sequences, uses `TuringReducible` on characteristic
+functions, and expresses relative enumerability by projection. A jump of $Y$ can be any set
+c.e. in $Y$ that computes every set c.e. in $Y$. A presentation is a surjection $d$
+onto a partial order $D$ such that, for some such jump operator $J$,
+
+$$
+d(X)\leq d(Y) \quad\Longleftrightarrow\quad
+\exists n\in\mathbb N\quad X\leq_T J^n(Y).
+$$
+
+In particular, antisymmetry identifies exactly the mutually reducible reals.
+The [Solution](ArithmeticalSolution.lean) proves both declarations selected by
+[comparator.json](comparator.json).
+
+| Declaration in `ArithDegrees.Palomar` | What is checked |
+| --- | --- |
+| `exists_presentation` | The concrete quotient realizes the specification, including existence of a complete jump operator. |
+| `rigidity` | In every such presentation, each order automorphism equals the identity and `Cardinal.mk (D ≃o D) = 1`. |
+
+The two deliberate `sorry` placeholders are confined to the Challenge. The
+Solution imports the completed development independently. Its axiom audit includes both declarations.
+The [registry abstract and provenance](formalization.yaml) cover this order and
+these claims. This repository has one Comparator configuration at the root.
+
+### Mathematical context
+
+[Slaman's ICM account](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1990.1/ICM1990.1.ocr.pdf#page=401)
+(p. 313) announces that automorphisms of the arithmetic degrees fix the cone
+above the degree of the omega jump of zero and admit hyperarithmetic
+representatives. The present theorem covers every degree, including those outside
+that cone. It derives Borel representatives within the proof.
+
+The argument adapts the recovery method in
+[OpenAI's Turing-degree proof](https://github.com/openai/math/tree/main/preprints/Rigidity-of-the-Turing-degrees-September-24-2026)
+and [Marks's 2-adic exposition](https://math.berkeley.edu/~marks/notes/aut.pdf).
+The [truth-table development](https://github.com/bjoernkjoshanssen/tt-auto/blob/968b04527849fc6e2e3b055f53733b6c06ae7fdb/TT_RIGIDITY.md)
+informs the representation argument. Each arithmetical degree groups together many
+Turing degrees. The proof works directly on the resulting coarser order,
+without assuming an automorphism lifts to the Turing degrees.
+
+## Checking the underlying definitions
+
+The proof development defines the same notions in
+[Statement.lean](ArithmeticalDegrees/Statement.lean). This separates the mathematical
+specification from the machine model used to construct the jump.
 
 [CompleteJump.lean](ArithmeticalDegrees/CompleteJump.lean) proves three facts.
 
@@ -49,11 +95,19 @@ lake env bash scripts/replay.sh
 ```
 
 [Audit.lean](Audit.lean) type-checks the displayed statements and checks the transitive
-axioms of eight declarations, including the main theorems and the concrete presentation.
+axioms of ten declarations, including the main theorems and the concrete presentation.
 It rejects any axiom outside `propext`, `Classical.choice`, and `Quot.sound`.
 [The replay script](scripts/replay.sh) uses Lean's `leanchecker` to replay the declarations
-of each project module against its imports, one module at a time to bound memory use.
+of the proof modules and the Solution against their imports, one module at a time to bound memory use.
 [GitHub Actions](.github/workflows/lean.yml) runs the same checks on pull requests.
+
+On Linux with bubblewrap available, run `lake comparator --config comparator.json`
+to compare the two modules. The [Palomar preflight](.github/workflows/palomar-preflight.yml)
+uses the registry's pinned reusable verifier on the pull request head or the
+exact commit on `main`. This mechanical check runs without submitting or registering
+the result. For a new entry use the [submission form](https://submit.palomar-registry.org/)
+with `bjoernkjoshanssen/arithmetical-degrees`, the full verified commit SHA,
+`comparator.json` and `formalization.yaml` at the repository root.
 
 ## Reading the proof
 
@@ -89,7 +143,10 @@ requirements for every finite choice. This gives a single continuous coding map 
 
 ## Dependencies and credit
 
-Developed with OpenAI Codex in collaboration with Bjørn Kjos-Hanssen.
+Bjørn Kjos-Hanssen posed the question and directed the project. ChatGPT wrote the
+informal research note of 19 December 2026, and Codex developed the Lean proof
+and the submission files. The note is an unpublished working draft. The
+formalization makes no priority or peer review claim.
 The [pinned dependency](lakefile.toml) on
 [tt-auto](https://github.com/bjoernkjoshanssen/tt-auto/tree/968b04527849fc6e2e3b055f53733b6c06ae7fdb)
 provides the 2-adic and category infrastructure and its port of OpenAI's
