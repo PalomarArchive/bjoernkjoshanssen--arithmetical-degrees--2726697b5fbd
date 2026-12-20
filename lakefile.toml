@@ -1,0 +1,10 @@
+name = "ArithmeticalDegrees"
+defaultTargets = ["ArithmeticalDegrees"]
+
+[[require]]
+name = "RequestProject"
+git = "https://github.com/bjoernkjoshanssen/tt-auto.git"
+rev = "968b04527849fc6e2e3b055f53733b6c06ae7fdb"
+
+[[lean_lib]]
+name = "ArithmeticalDegrees"
