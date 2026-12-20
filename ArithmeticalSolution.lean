@@ -28,8 +28,8 @@ theorem exists_presentation :
 theorem rigidity {D : Type*} [PartialOrder D] (d : (ℕ → Bool) → D) (hd : Presents d) :
     (∀ π : D ≃o D, π = OrderIso.refl D) ∧ Cardinal.mk (D ≃o D) = 1 := by
   have h : ∀ π : D ≃o D, π = OrderIso.refl D := ArithDegrees.Standard.rigidity D d hd
-  letI : Subsingleton (D ≃o D) := ⟨fun π σ => (h π).trans (h σ).symm⟩
-  letI : Nonempty (D ≃o D) := ⟨OrderIso.refl D⟩
+  let _ : Subsingleton (D ≃o D) := ⟨fun π σ => (h π).trans (h σ).symm⟩
+  let _ : Nonempty (D ≃o D) := ⟨OrderIso.refl D⟩
   exact ⟨h, Cardinal.mk_eq_one _⟩
 
 end ArithDegrees.Palomar
