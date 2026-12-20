@@ -1,3 +1,3 @@
 module
 
-public import ArithmeticalDegrees.Application
+public import ArithmeticalDegrees.Rigidity
